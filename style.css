@@ -21,6 +21,13 @@ body {
   height: 650px;
 }
 
+/* CSUN seal to the right of the map, trimmed to a circle */
+#csun-seal {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+}
+
 /* Each question gets a colored bar */
 .question {
   margin: 6px 0 2px;
