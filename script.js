@@ -8,8 +8,15 @@ var answerRectangles = [];
 // Center of the quiz area on the CSUN campus
 var csunCenter = { lat: 34.2380, lng: -118.5290 };
 
-// The 5 quiz locations: each has a name and the rectangle that covers the building.
-var locations = [
+// Each location has a name and the rectangle that covers the building.
+// Cypress Hall is required, so it's in every game.
+var requiredLocation = {
+  name: "Cypress Hall",
+  bounds: { north: 34.236732, south: 34.236004, east: -118.529193, west: -118.530094 }
+};
+
+// Extra credit: pool of other buildings on the map. Each game picks 4 at random.
+var locationPool = [
   {
     name: "University Library",
     bounds: { north: 34.240439, south: 34.239641, east: -118.528624, west: -118.530019 }
@@ -19,18 +26,72 @@ var locations = [
     bounds: { north: 34.238559, south: 34.238098, east: -118.529987, west: -118.531489 }
   },
   {
-    name: "Cypress Hall",
-    bounds: { north: 34.236732, south: 34.236004, east: -118.529193, west: -118.530094 }
-  },
-  {
     name: "Live Oak Hall",
     bounds: { north: 34.238399, south: 34.238160, east: -118.527605, west: -118.528807 }
   },
   {
     name: "University Student Union",
     bounds: { north: 34.240661, south: 34.239836, east: -118.525299, west: -118.526747 }
+  },
+  {
+    name: "Bayramian Hall",
+    bounds: { north: 34.240705, south: 34.239920, east: -118.530143, west: -118.531452 }
+  },
+  {
+    name: "Sierra Tower",
+    bounds: { north: 34.239108, south: 34.238452, east: -118.530127, west: -118.530288 }
+  },
+  {
+    name: "Sequoia Hall",
+    bounds: { north: 34.240794, south: 34.240151, east: -118.527605, west: -118.528436 }
+  },
+  {
+    name: "Citrus Hall",
+    bounds: { north: 34.239139, south: 34.238931, east: -118.527605, west: -118.528560 }
+  },
+  {
+    name: "Chaparral Hall",
+    bounds: { north: 34.238598, south: 34.237912, east: -118.526720, west: -118.527240 }
+  },
+  {
+    name: "Addie Klotz Student Health Center",
+    bounds: { north: 34.238408, south: 34.238124, east: -118.525995, west: -118.526655 }
+  },
+  {
+    name: "Kurland Lecture Hall",
+    bounds: { north: 34.236670, south: 34.236470, east: -118.527540, west: -118.528372 }
+  },
+  {
+    name: "The Soraya",
+    bounds: { north: 34.236337, south: 34.235796, east: -118.527562, west: -118.528774 }
+  },
+  {
+    name: "Santa Susana Hall",
+    bounds: { north: 34.237876, south: 34.237371, east: -118.529161, west: -118.529419 }
   }
 ];
+
+// This game's 5 questions (filled in by pickLocations)
+var locations = [];
+
+// Extra credit: shuffle an array into a random order (Fisher-Yates shuffle)
+function shuffle(array) {
+  for (var i = array.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+  }
+  return array;
+}
+
+// Extra credit: pick this game's questions - Cypress Hall plus 4 random
+// buildings from the pool, all in a random order
+function pickLocations() {
+  var randomPicks = shuffle(locationPool.slice()).slice(0, 4);
+  randomPicks.push(requiredLocation);
+  locations = shuffle(randomPicks);
+}
 
 // Create the map once the Google Maps API has loaded
 function initMap() {
@@ -52,7 +113,8 @@ function initMap() {
   // Double clicking the map answers the current question
   map.addListener("dblclick", checkAnswer);
 
-  // Ask the first question, show the saved high score, and start the timer
+  // Pick the questions, ask the first one, show the saved high score, and start the timer
+  pickLocations();
   askQuestion();
   displayHighScore();
   startTimer();
@@ -183,7 +245,8 @@ function playAgain() {
   $("#play-again").hide();
   $("#timer").html("Time: 0.0 seconds");
 
-  // Start the new game
+  // Start the new game with a new random set of questions
+  pickLocations();
   askQuestion();
   startTimer();
 }
