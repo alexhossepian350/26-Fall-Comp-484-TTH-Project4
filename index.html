@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSUN Map Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Left side: quiz questions and results -->
+    <section class="quiz-panel">
+      <h1>CSUN Map Quiz</h1>
+      <p>Double click on the map where you think each location is.</p>
+      <div id="quiz-log"></div>
+      <div id="final-score"></div>
+    </section>
+
+    <!-- Right side: the Google Map -->
+    <div id="map"></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+  <!-- Load the Google Maps API, then run initMap() in script.js -->
+  <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBbM3R3whq-Gxdu3vaHxx6rf6ubjn-nW6A&loading=async&callback=initMap"></script>
+</body>
+</html>

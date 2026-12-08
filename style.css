@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background-color: #f4efe1;
+}
+
+/* Quiz panel on the left, map on the right */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.quiz-panel {
+  width: 320px;
+}
+
+/* Fixed map size so the view (and the rectangles) never shift */
+#map {
+  width: 700px;
+  height: 650px;
+}
