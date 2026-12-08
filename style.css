@@ -20,3 +20,59 @@ body {
   width: 700px;
   height: 650px;
 }
+
+/* Each question gets a colored bar */
+.question {
+  margin: 6px 0 2px;
+  padding: 4px 8px;
+  background-color: #1f4e79;
+  color: white;
+}
+
+/* Result messages under each question */
+.correct {
+  margin: 0;
+  color: #2E7D32;
+}
+
+.wrong {
+  margin: 0;
+  color: #D32F2F;
+}
+
+/* Big final score after all 5 questions */
+#final-score {
+  margin-top: 20px;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* "New high score!" message under the final score */
+.new-best {
+  margin: 10px 0 0;
+  font-size: 0.5em;
+  color: #2E7D32;
+}
+
+/* Center the Play Again button under the final score */
+.play-again-wrap {
+  text-align: center;
+}
+
+/* Hidden until the game ends */
+#play-again {
+  display: none;
+  margin-top: 15px;
+  padding: 8px 20px;
+  font-family: Georgia, serif;
+  font-size: 1.1em;
+  color: white;
+  background-color: #1f4e79;
+  border: none;
+  cursor: pointer;
+}
+
+#play-again:hover {
+  background-color: #2E7D32;
+}
