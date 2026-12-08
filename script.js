@@ -4,6 +4,8 @@ var correctCount = 0;
 var startTime;
 var timerInterval;
 var answerRectangles = [];
+var hintCircle = null;
+var hintsUsed = 0;
 
 // Center of the quiz area on the CSUN campus
 var csunCenter = { lat: 34.2380, lng: -118.5290 };
@@ -132,6 +134,9 @@ function checkAnswer(event) {
     return;
   }
 
+  // Remove the hint circle (if one was shown) once the user answers
+  clearHint();
+
   var location = locations[currentQuestion];
   var correctArea = new google.maps.LatLngBounds(
     { lat: location.bounds.south, lng: location.bounds.west },
@@ -164,12 +169,15 @@ function checkAnswer(event) {
   currentQuestion++;
   if (currentQuestion < locations.length) {
     askQuestion();
+    $("#hint-button").prop("disabled", false);
   } else {
     // Stop the timer and show the final time and score
     clearInterval(timerInterval);
     var finalTime = Number(getElapsedSeconds());
     $("#timer").html("Time: " + finalTime + " seconds");
+    $("#hint-button").hide();
     $("#final-score").html(correctCount + " Correct, " + (locations.length - correctCount) + " Incorrect");
+    $("#final-score").append('<p class="hints-used">Hints used: ' + hintsUsed + '</p>');
     checkHighScore(correctCount, finalTime);
     $("#play-again").fadeIn(500);
   }
@@ -237,6 +245,11 @@ function playAgain() {
   }
   answerRectangles = [];
 
+  // Remove any hint and turn the Hint button back on
+  clearHint();
+  hintsUsed = 0;
+  $("#hint-button").prop("disabled", false).show();
+
   // Reset the score, the quiz log, and the timer
   currentQuestion = 0;
   correctCount = 0;
@@ -253,3 +266,48 @@ function playAgain() {
 
 // Clicking Play Again starts a new game
 $("#play-again").click(playAgain);
+
+// Extra credit: show a yellow circle around the area the current building is in.
+// Costs 5 seconds and can be used once per question.
+function showHint() {
+  // Don't give a hint before the game starts or after it ends
+  if (locations.length === 0 || currentQuestion >= locations.length) {
+    return;
+  }
+
+  var location = locations[currentQuestion];
+  var centerLat = (location.bounds.north + location.bounds.south) / 2;
+  var centerLng = (location.bounds.east + location.bounds.west) / 2;
+
+  // Shift the circle up to 50 meters in a random direction so the building isn't always in the middle
+  // (about 111,000 meters per degree of latitude and 92,000 per degree of longitude at CSUN)
+  var offsetLat = (Math.random() * 100 - 50) / 111000;
+  var offsetLng = (Math.random() * 100 - 50) / 92000;
+
+  hintCircle = new google.maps.Circle({
+    map: map,
+    center: { lat: centerLat + offsetLat, lng: centerLng + offsetLng },
+    radius: 100,
+    strokeColor: "#F9A825",
+    strokeWeight: 2,
+    fillColor: "#FDD835",
+    fillOpacity: 0.25,
+    clickable: false
+  });
+
+  // 5 second penalty: moving the start time back makes the timer jump ahead
+  startTime -= 5000;
+  hintsUsed++;
+  $("#hint-button").prop("disabled", true);
+}
+
+// Remove the hint circle from the map
+function clearHint() {
+  if (hintCircle !== null) {
+    hintCircle.setMap(null);
+    hintCircle = null;
+  }
+}
+
+// Clicking the Hint button shows a hint
+$("#hint-button").click(showHint);

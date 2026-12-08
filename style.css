@@ -76,3 +76,28 @@ body {
 #play-again:hover {
   background-color: #2E7D32;
 }
+
+/* Yellow Hint button, greyed out once used for the current question */
+#hint-button {
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  font-family: Georgia, serif;
+  font-size: 1em;
+  color: #1f1f1f;
+  background-color: #FDD835;
+  border: none;
+  cursor: pointer;
+}
+
+#hint-button:disabled {
+  background-color: #cccccc;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+/* "Hints used" line under the final score */
+.hints-used {
+  margin: 6px 0 0;
+  font-size: 0.45em;
+  font-weight: normal;
+}
