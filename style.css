@@ -84,8 +84,33 @@ body {
   background-color: #2E7D32;
 }
 
-/* Yellow Hint button, greyed out once used for the current question */
+/* Start Quiz button shown before the first game */
+#start-button {
+  margin-bottom: 10px;
+  padding: 8px 20px;
+  font-family: Georgia, serif;
+  font-size: 1.1em;
+  color: white;
+  background-color: #1f4e79;
+  border: none;
+  cursor: pointer;
+}
+
+#start-button:hover {
+  background-color: #2E7D32;
+}
+
+/* Greyed out while the map is still loading */
+#start-button:disabled {
+  background-color: #cccccc;
+  color: #777777;
+  cursor: wait;
+}
+
+/* Yellow Hint button, greyed out once used for the current question.
+   Hidden until the game starts (startGame() shows it). */
 #hint-button {
+  display: none;
   margin-bottom: 10px;
   padding: 6px 14px;
   font-family: Georgia, serif;

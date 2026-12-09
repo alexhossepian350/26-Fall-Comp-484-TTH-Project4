@@ -114,12 +114,23 @@ function initMap() {
   // Double clicking the map answers the current question
   map.addListener("dblclick", checkAnswer);
 
-  // Pick the questions, ask the first one, show the saved high score, and start the timer
+  // Show the saved high score, then let the user start when they're ready
+  displayHighScore();
+  $("#start-button").prop("disabled", false);
+}
+
+// Start a game: pick the questions, ask the first one, and start the timer
+function startGame() {
+  $("#start-button").hide();
+  $("#hint-button").prop("disabled", false).show();
+
   pickLocations();
   askQuestion();
-  displayHighScore();
   startTimer();
 }
+
+// Clicking Start Quiz begins the first game
+$("#start-button").click(startGame);
 
 // Show the next location the user needs to find
 function askQuestion() {
@@ -244,10 +255,9 @@ function playAgain() {
   }
   answerRectangles = [];
 
-  // Remove any hint and turn the Hint button back on
+  // Remove any hint from the last game
   clearHint();
   hintsUsed = 0;
-  $("#hint-button").prop("disabled", false).show();
 
   // Reset the score, the quiz log, and the timer
   currentQuestion = 0;
@@ -258,9 +268,7 @@ function playAgain() {
   $("#timer").html("Time: 0.0 seconds");
 
   // Start the new game with a new random set of questions
-  pickLocations();
-  askQuestion();
-  startTimer();
+  startGame();
 }
 
 // Clicking Play Again starts a new game
