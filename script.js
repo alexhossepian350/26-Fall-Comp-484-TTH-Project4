@@ -76,7 +76,7 @@ var locationPool = [
 // This game's 5 questions (filled in by pickLocations)
 var locations = [];
 
-// shuffle an array into a random order using Fisher Yates "shuffle"
+// shuffle an array into a random order
 function shuffle(array) {
   for (var i = array.length - 1; i > 0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
