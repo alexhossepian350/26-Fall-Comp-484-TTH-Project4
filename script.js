@@ -17,7 +17,7 @@ var requiredLocation = {
   bounds: { north: 34.236732, south: 34.236004, east: -118.529193, west: -118.530094 }
 };
 
-// Extra credit: pool of other buildings on the map. Each game picks 4 at random.
+// Pool of other buildings on the map. Each game picks 4 at random.
 var locationPool = [
   {
     name: "University Library",
@@ -76,7 +76,7 @@ var locationPool = [
 // This game's 5 questions (filled in by pickLocations)
 var locations = [];
 
-// Extra credit: shuffle an array into a random order (Fisher-Yates shuffle)
+// shuffle an array into a random order using Fisher Yates "shuffle"
 function shuffle(array) {
   for (var i = array.length - 1; i > 0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
@@ -87,8 +87,7 @@ function shuffle(array) {
   return array;
 }
 
-// Extra credit: pick this game's questions - Cypress Hall plus 4 random
-// buildings from the pool, all in a random order
+// This picks 4 random Locations to add to the required one
 function pickLocations() {
   var randomPicks = shuffle(locationPool.slice()).slice(0, 4);
   randomPicks.push(requiredLocation);
@@ -267,7 +266,7 @@ function playAgain() {
 // Clicking Play Again starts a new game
 $("#play-again").click(playAgain);
 
-// Extra credit: show a yellow circle around the area the current building is in.
+// This shows a yellow circle around the area the current building is in.
 // Costs 5 seconds and can be used once per question.
 function showHint() {
   // Don't give a hint before the game starts or after it ends
@@ -280,7 +279,6 @@ function showHint() {
   var centerLng = (location.bounds.east + location.bounds.west) / 2;
 
   // Shift the circle up to 50 meters in a random direction so the building isn't always in the middle
-  // (about 111,000 meters per degree of latitude and 92,000 per degree of longitude at CSUN)
   var offsetLat = (Math.random() * 100 - 50) / 111000;
   var offsetLng = (Math.random() * 100 - 50) / 92000;
 
